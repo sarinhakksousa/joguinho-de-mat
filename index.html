@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jogo de Matemática - Ravena</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron&display=swap');
+
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(to bottom, #1a0033, #000000);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      touch-action: manipulation;
+    }
+
+    .game-container {
+      text-align: center;
+      background: #2c003e;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #6600cc;
+      width: 90%;
+      max-width: 400px;
+      border: 2px solid #9900ff;
+    }
+
+    h1 {
+      color: #cc99ff;
+      margin-bottom: 20px;
+    }
+
+    #question {
+      font-size: 26px;
+      margin: 20px 0;
+      color: #ffffff;
+    }
+
+    #options {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .option {
+      padding: 15px;
+      background-color: #4b0082;
+      color: #ffffff;
+      border: 2px solid #9933ff;
+      border-radius: 10px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .option:hover {
+      background-color: #6600cc;
+    }
+
+    #score {
+      margin-top: 25px;
+      font-weight: bold;
+      color: #cc99ff;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>Jogo da Ravena 🦇</h1>
+    <div id="question">Carregando...</div>
+    <div id="options"></div>
+    <div id="score">Pontuação: 0</div>
+  </div>
+
+  <script>
+    const questionEl = document.getElementById('question');
+    const optionsEl = document.getElementById('options');
+    const scoreEl = document.getElementById('score');
+
+    let score = 0;
+
+    function gerarPergunta() {
+      const num1 = Math.floor(Math.random() * 10) + 1;
+      const num2 = Math.floor(Math.random() * 10) + 1;
+      const resultado = num1 + num2;
+
+      questionEl.textContent = `${num1} + ${num2} = ?`;
+
+      const respostas = [resultado];
+
+      while (respostas.length < 3) {
+        let erro = resultado + (Math.floor(Math.random() * 5) - 2);
+        if (!respostas.includes(erro) && erro > 0) {
+          respostas.push(erro);
+        }
+      }
+
+      respostas.sort(() => Math.random() - 0.5);
+
+      optionsEl.innerHTML = '';
+      respostas.forEach(opcao => {
+        const btn = document.createElement('button');
+        btn.textContent = opcao;
+        btn.classList.add('option');
+        btn.addEventListener('touchstart', () => verificarResposta(opcao, resultado));
+        btn.addEventListener('click', () => verificarResposta(opcao, resultado));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function verificarResposta(selecionado, correto) {
+      if (selecionado === correto) {
+        score++;
+      } else {
+        score = 0;
+      }
+      scoreEl.textContent = `Pontuação: ${score}`;
+      gerarPergunta();
+    }
+
+    gerarPergunta();
+  </script>
+</body>
+</html>
